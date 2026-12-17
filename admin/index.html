@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Fire Light Films</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/cormorant-garamond-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/manrope-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/admin/admin.css" />
+    <script type="module" src="/assets/admin/admin.js"></script>
+  </head>
+  <body>
+    <div id="admin-root" class="admin-shell">
+      <!-- Auth Gate -->
+      <main id="auth-view" class="auth-view" hidden>
+        <section class="auth-panel" aria-labelledby="auth-heading">
+          <a href="/" class="auth-brand" aria-label="Return to Fire Light Films">
+            <img
+              src="/assets/logo.webp"
+              alt="Fire Light Films"
+              width="36"
+              height="36"
+              referrerpolicy="no-referrer"
+            />
+            <span>Fire Light Films</span>
+          </a>
+
+          <h1 id="auth-heading" class="auth-title">Admin Sign In</h1>
+          <p id="auth-subtitle" class="auth-subtitle">
+            Sign in with your studio credentials to review contact form responses.
+          </p>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <label class="field">
+              <span>Username</span>
+              <input
+                type="text"
+                id="auth-username"
+                name="username"
+                autocomplete="username"
+                required
+                minlength="3"
+                maxlength="64"
+                placeholder="Enter username"
+              />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <div class="password-row">
+                <input
+                  type="password"
+                  id="auth-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                  minlength="6"
+                  maxlength="128"
+                  placeholder="Enter password"
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  class="btn-inline"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </label>
+
+            <label class="field" id="confirm-password-field" hidden>
+              <span>Confirm password</span>
+              <input
+                type="password"
+                id="auth-password-confirm"
+                name="confirmPassword"
+                autocomplete="new-password"
+                minlength="6"
+                maxlength="128"
+                placeholder="Re-enter password"
+              />
+            </label>
+
+            <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="auth-submit" class="btn-primary btn-full">
+              Sign in
+            </button>
+          </form>
+
+          <p id="auth-footnote" class="auth-footnote">
+            <a href="/">Return to website</a>
+          </p>
+        </section>
+      </main>
+
+      <!-- Authenticated Workspace -->
+      <div id="workspace-view" class="workspace" hidden>
+        <header class="topbar">
+          <div class="topbar-left">
+            <a href="/" class="topbar-brand">
+              <img
+                src="/assets/logo.webp"
+                alt="Fire Light Films"
+                width="28"
+                height="28"
+                referrerpolicy="no-referrer"
+              />
+              <span>Fire Light Films</span>
+            </a>
+            <span class="topbar-sep" aria-hidden="true">/</span>
+            <span class="topbar-crumb">Contact Responses</span>
+          </div>
+
+          <div class="topbar-actions">
+            <span id="signed-in-user" class="topbar-user"></span>
+            <button type="button" id="export-csv-btn" class="btn-secondary">
+              Export CSV
+            </button>
+            <button type="button" id="signout-btn" class="btn-secondary">
+              Sign out
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-bar" aria-label="Response counts">
+          <div class="metric">
+            <span class="metric-label">Total</span>
+            <strong id="count-total" class="metric-value">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">New</span>
+            <strong id="count-new" class="metric-value is-accent">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">In review</span>
+            <strong id="count-review" class="metric-value">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Replied</span>
+            <strong id="count-replied" class="metric-value">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Archived</span>
+            <strong id="count-archived" class="metric-value">0</strong>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="Filter responses">
+          <label class="search-field">
+            <span class="sr-only">Search submissions</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search name, email, company, or message..."
+            />
+          </label>
+
+          <div class="segmented" role="group" aria-label="Filter by status">
+            <button type="button" class="seg-btn is-active" data-status="all">
+              All
+            </button>
+            <button type="button" class="seg-btn" data-status="new">New</button>
+            <button type="button" class="seg-btn" data-status="in_review">
+              In review
+            </button>
+            <button type="button" class="seg-btn" data-status="replied">
+              Replied
+            </button>
+            <button type="button" class="seg-btn" data-status="archived">
+              Archived
+            </button>
+          </div>
+
+          <label class="select-wrap">
+            <span class="sr-only">Filter by form</span>
+            <select id="form-filter">
+              <option value="all">All forms</option>
+              <option value="pigeon">Pigeon — Quick hello</option>
+              <option value="owl">Owl — Creative idea</option>
+              <option value="script">Script share</option>
+              <option value="eagle">Eagle — Coordination</option>
+              <option value="files">File delivery</option>
+              <option value="dragon">Dragon — Production brief</option>
+              <option value="call">Call request</option>
+              <option value="visit">Studio visit</option>
+              <option value="studio-brief">Homepage brief</option>
+              <option value="services">Services enquiry</option>
+            </select>
+          </label>
+
+          <button type="button" id="refresh-btn" class="btn-secondary">
+            Refresh
+          </button>
+        </section>
+
+        <div id="workspace-banner" class="workspace-banner" role="status" hidden></div>
+
+        <main class="inbox-grid">
+          <section class="list-pane" aria-label="Submissions list">
+            <div id="list-loading" class="skeleton-list" hidden>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+            <div id="submissions-list" class="submissions-list"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <h2 id="empty-title">No responses yet</h2>
+              <p id="empty-body">
+                When visitors submit a brief or enquiry on the website, it will appear here immediately.
+              </p>
+              <div class="empty-actions">
+                <button type="button" id="clear-filters-btn" class="btn-secondary" hidden>
+                  Clear filters
+                </button>
+                <a href="/contact/" class="btn-primary">Open contact page</a>
+              </div>
+            </div>
+          </section>
+
+          <aside id="detail-pane" class="detail-pane" aria-label="Selected response">
+            <div id="detail-empty" class="detail-empty">
+              <p>Select a response from the list to inspect details, update its status, or add producer notes.</p>
+            </div>
+
+            <article id="detail-content" class="detail-content" hidden>
+              <div class="detail-header">
+                <div>
+                  <h2 id="detail-name" class="detail-name"></h2>
+                  <p id="detail-meta" class="detail-meta"></p>
+                </div>
+                <div class="detail-quick-actions">
+                  <a id="detail-reply-link" class="btn-primary" href="#">
+                    Reply by email
+                  </a>
+                  <button type="button" id="detail-copy-btn" class="btn-secondary">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <h3>Message</h3>
+                <p id="detail-message" class="detail-message"></p>
+              </div>
+
+              <div id="detail-fields-section" class="detail-section" hidden>
+                <h3>Submitted details</h3>
+                <dl id="detail-fields" class="fields-grid"></dl>
+              </div>
+
+              <div class="detail-section">
+                <h3>Producer workflow</h3>
+                <div class="workflow-controls">
+                  <label class="field">
+                    <span>Status</span>
+                    <select id="detail-status">
+                      <option value="new">New</option>
+                      <option value="in_review">In review</option>
+                      <option value="replied">Replied</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Internal notes</span>
+                    <textarea
+                      id="detail-notes"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Add follow-up dates, assigned producer, or production notes..."
+                    ></textarea>
+                  </label>
+                  <div class="workflow-actions">
+                    <button type="button" id="save-workflow-btn" class="btn-primary">
+                      Save changes
+                    </button>
+                    <span id="save-feedback" class="save-feedback" role="status"></span>
+                    <div class="delete-wrap">
+                      <button type="button" id="delete-btn" class="btn-danger">
+                        Delete
+                      </button>
+                      <button type="button" id="confirm-delete-btn" class="btn-danger-solid" hidden>
+                        Confirm delete
+                      </button>
+                      <button type="button" id="cancel-delete-btn" class="btn-secondary" hidden>
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </aside>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

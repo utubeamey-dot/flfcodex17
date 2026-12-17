@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>About Fire Light Films — Mumbai Film &amp; AI Video Studio</title>
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+    <meta
+      name="description"
+      content="Meet Fire Light Films, a Mumbai-based film and AI video production company led by author and filmmaker Priya Kumar. Over 30 years of storytelling craft for brands."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fire Light Films" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="About Fire Light Films — Crafting Cinema with Purpose" />
+    <meta
+      property="og:description"
+      content="Over three decades of storytelling across books, films, and live audiences — blending traditional filmmaking craft with AI-powered visual storytelling in Mumbai."
+    />
+    <meta property="og:image" content="/assets/about/hero-storyboard.webp" />
+    <meta property="og:image:alt" content="Storyboard sketchbook, cinema lenses, and vintage film reel at Fire Light Films studio" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About Fire Light Films — Crafting Cinema with Purpose" />
+    <meta
+      name="twitter:description"
+      content="Mumbai-based film and AI video production studio led by Priya Kumar. Combining timeless storytelling craft with AI-powered visual innovation."
+    />
+    <meta name="twitter:image" content="/assets/about/hero-storyboard.webp" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About Fire Light Films",
+        "description": "Mumbai-based creative film and video production company combining traditional filmmaking with AI-powered visual storytelling.",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "Fire Light Films",
+          "slogan": "Illuminating stories that leave a lasting mark.",
+          "email": "info@firelightfilms.com",
+          "telephone": "+91 98674 46301",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sunshine Building, 303, Andheri W",
+            "addressLocality": "Mumbai",
+            "postalCode": "400053",
+            "addressCountry": "IN"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Priya Kumar",
+            "jobTitle": "Founder & Creative Director",
+            "alumniOf": "New York Film Academy"
+          }
+        }
+      }
+    </script>
+
+    <!-- Font & Hero Image Preloads (matching Homepage & Route pages) -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-wght-italic.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/about/hero-storyboard.webp" />
+
+    <link rel="stylesheet" href="/assets/main.css" />
+    <link rel="stylesheet" href="/assets/about/about.css" />
+    <script defer src="/assets/experience-menu.js"></script>
+    <script type="module" src="/assets/about/about.js"></script>
+  </head>
+  <body class="route-page about-page">
+    <!-- 3-zone fixed editorial navigation -->
+    <a class="skip-content" href="#content">Skip to content</a>
+    <!-- shared-header -->
+    <header class="site-header" id="site-header">
+      <a href="/" class="brand-lockup" aria-label="Fire Light Films Home">
+        <img
+          src="/assets/logo.webp"
+          alt="Fire Light Films logo"
+          class="brand-logo-img"
+          width="38"
+          height="38"
+        />
+        <span class="brand-wordmark">FIRE LIGHT</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Primary navigation">
+        <a class="chapter-link" href="/">HOME</a>
+        <a class="chapter-link is-active" aria-current="page" href="/about/">ABOUT</a>
+        <a class="chapter-link" href="/work/">WORK</a>
+        <a class="chapter-link" href="/services/">SERVICES</a>
+        <a class="chapter-link" href="/team/">TEAM</a>
+        <a class="chapter-link" href="/contact/">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cta-film-btn" id="open-studio-modal" href="/contact/">
+          Start a Film
+        </a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="/">HOME</a>
+      <a aria-current="page" href="/about/">ABOUT</a>
+      <a href="/work/">WORK</a>
+      <a href="/services/">SERVICES</a>
+      <a href="/team/">TEAM</a>
+      <a href="/contact/">CONTACT</a>
+    </nav>
+    <!-- /shared-header -->
+
+    <div class="about-progress-track" aria-hidden="true">
+      <div class="about-progress-fill" id="about-progress-fill"></div>
+    </div>
+
+    <main tabindex="-1" class="route-page-panel" id="content">
+      <!-- =================================================================
+           SCENE 01 — HERO
+           ================================================================= -->
+      <section class="about-hero" id="scene-hero" aria-labelledby="about-hero-title">
+        <div class="about-hero-media" aria-hidden="true">
+          <img
+            src="/assets/about/hero-storyboard.webp"
+            alt=""
+            width="1400"
+            height="1089"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="about-hero-scrim" aria-hidden="true"></div>
+        <canvas class="about-ambient-canvas" id="about-ambient-canvas" aria-hidden="true"></canvas>
+
+        <div class="about-hero-inner">
+          <div class="about-hero-copy">
+            <p class="about-kicker">01 / Fire Light Films · Mumbai</p>
+            <h1 id="about-hero-title">Crafting cinema <em>with purpose.</em></h1>
+            <p class="about-hero-subtitle">
+              Over three decades of storytelling across books, films, and live audiences — bringing traditional cinematic craft and AI-powered visual storytelling together for brands, businesses, and original cinema.
+            </p>
+            <div class="about-actions">
+              <a class="cta-film-btn" href="#our-story">Read Our Story</a>
+              <a class="studio-secondary-btn" href="/work/">Explore Work</a>
+            </div>
+          </div>
+
+          <div class="about-hero-meta">
+            <p class="about-hero-location">
+              Studio Headquarters
+              <strong>Andheri West, Mumbai</strong>
+            </p>
+            <a class="about-scroll-cue" href="#our-story">
+              <span>Scroll to explore</span>
+              <span class="about-scroll-cue-line" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 02 — OUR STORY & CREDENTIALS
+           ================================================================= -->
+      <section class="about-scene" id="our-story" aria-labelledby="story-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">02 / Story Behind Fire Light Films</p>
+              <h2 class="about-heading" id="story-title">
+                Every story begins with a spark. <em>Ours began with curiosity.</em>
+              </h2>
+            </div>
+            <p class="about-lead">
+              A lifelong student of stories, author, and filmmaker dedicated to uncovering the human truth that gives a story its power.
+            </p>
+          </div>
+
+          <div class="story-grid">
+            <figure class="story-portrait-frame" data-reveal>
+              <img
+                src="/assets/team/portraits/priya.webp"
+                alt="Priya Kumar, Founder and Creative Director of Fire Light Films"
+                width="480"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="story-portrait-caption">
+                <strong>Priya Kumar</strong>
+                <span>Founder &amp; Creative Director · 30+ Years of Storytelling</span>
+              </figcaption>
+            </figure>
+
+            <div class="story-narrative" data-reveal>
+              <p class="story-opening-quote">
+                &ldquo;People may forget information, but they never forget a story that made them <em>feel, think, or see differently.</em>&rdquo;
+              </p>
+
+              <div class="story-body">
+                <p>
+                  Stories have been the constant thread running through Priya Kumar&rsquo;s life. For more than three decades, she has explored the power of storytelling — as a motivational speaker, an award-winning author of nineteen books, India&rsquo;s leading biography specialist documenting the journeys of some of India&rsquo;s most respected business leaders, and a filmmaker trained at the New York Film Academy.
+                </p>
+                <p>
+                  Along the way, her books have received forty-six international awards, reached readers in over fifty-two countries, and one of her stories found its way to the screen as the ZEE5 Original series <em>The Final Call</em>.
+                </p>
+                <p>
+                  Fire Light Films was born in Mumbai from that enduring understanding — a studio created for brands, business leaders, and original cinema where every frame begins with the human truth that deserves to be told.
+                </p>
+              </div>
+
+              <div class="story-leader-note">
+                <p class="story-leader-label">Meet the Leader</p>
+                <p>
+                  Author of 19 books, creator of the ZEE5 series <em>The Final Call</em>, and Founder &amp; Creative Director leading every narrative from first spark to final frame.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Founder Credentials paired with second real portrait from PDF -->
+          <div class="credentials-band">
+            <div data-reveal>
+              <p class="about-kicker">Stories. Recognition. Legacy.</p>
+              <h3 class="about-heading">Founder Credentials</h3>
+              <ul class="credentials-list">
+                <li><span>01</span><span>Founder &amp; Creative Director, Fire Light Films</span></li>
+                <li><span>02</span><span>Award-winning Author of 19 Books</span></li>
+                <li><span>03</span><span>46 International Book Awards</span></li>
+                <li><span>04</span><span>Readers in 52 Countries</span></li>
+                <li><span>05</span><span>India&rsquo;s Leading Biography Specialist</span></li>
+                <li><span>06</span><span>Story Creator of the ZEE5 Series <em>The Final Call</em></span></li>
+                <li><span>07</span><span>Filmmaking, New York Film Academy</span></li>
+                <li><span>08</span><span>Three decades of storytelling across books, films, and live audiences</span></li>
+              </ul>
+            </div>
+
+            <figure class="credentials-photo" data-reveal>
+              <img
+                src="/assets/about/priya-credentials.webp"
+                alt="Priya Kumar holding her published book"
+                width="960"
+                height="831"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 03 — WHAT WE BELIEVE (Mission, Vision & 4 Core Values)
+           ================================================================= -->
+      <section class="about-scene" id="what-we-believe" aria-labelledby="beliefs-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">03 / What We Believe</p>
+              <h2 class="about-heading" id="beliefs-title">
+                Storytellers first. <em>Cinema is our medium.</em>
+              </h2>
+            </div>
+            <p class="about-lead">
+              We are not a production house — we are storytellers who happen to use cinema as our medium. Every film begins with the human truth that deserves to be told.
+            </p>
+          </div>
+
+          <div class="belief-statements" data-reveal>
+            <div class="belief-statement">
+              <h3>Our Mission</h3>
+              <p>
+                To answer one essential question on every project: what is the story that truly deserves to be told — and to uncover the human truth that gives it power.
+              </p>
+            </div>
+            <div class="belief-statement">
+              <h3>Our Vision</h3>
+              <p>
+                To build a home where meaningful stories are born — stories that build brands, preserve legacies, inspire people, and contribute something worthwhile to cinema.
+              </p>
+            </div>
+          </div>
+
+          <div class="values-grid" data-stagger-group>
+            <button type="button" class="value-card" data-value="1" data-stagger-item aria-pressed="false">
+              <div>
+                <div class="value-card-top">
+                  <span class="value-num">01</span>
+                  <span class="value-cue">Enduring Truth</span>
+                </div>
+                <h3>A Lifelong Student of Stories</h3>
+              </div>
+              <p>
+                Every chapter across books, leadership biographies, and screenwriting reinforced one lesson: people may forget information, but they never forget a story that made them feel, think, or see differently.
+              </p>
+              <div class="value-card-note">Emotion outlasts information.</div>
+            </button>
+
+            <button type="button" class="value-card" data-value="2" data-stagger-item aria-pressed="false">
+              <div>
+                <div class="value-card-top">
+                  <span class="value-num">02</span>
+                  <span class="value-cue">Purpose First</span>
+                </div>
+                <h3>We Begin With the Story That Matters</h3>
+              </div>
+              <p>
+                Whether crafting a brand film, a leadership documentary, a campaign, or an original short film, our pursuit stays unchanged — uncovering the human truth before a single frame is lit.
+              </p>
+              <div class="value-card-note">Strategy rooted in human truth.</div>
+            </button>
+
+            <button type="button" class="value-card" data-value="3" data-stagger-item aria-pressed="false">
+              <div>
+                <div class="value-card-top">
+                  <span class="value-num">03</span>
+                  <span class="value-cue">Hybrid Innovation</span>
+                </div>
+                <h3>Technology Is Our Canvas. Story Is Our Art.</h3>
+              </div>
+              <p>
+                We pair timeless storytelling principles with cinematic craft, strategic thinking, and Artificial Intelligence — creating films that are visually compelling, emotionally authentic, and impossible to ignore.
+              </p>
+              <div class="value-card-note">AI amplifies creativity; it never replaces it.</div>
+            </button>
+
+            <button type="button" class="value-card" data-value="4" data-stagger-item aria-pressed="false">
+              <div>
+                <div class="value-card-top">
+                  <span class="value-num">04</span>
+                  <span class="value-cue">Lasting Impact</span>
+                </div>
+                <h3>Stories That Leave a Lasting Light</h3>
+              </div>
+              <p>
+                Beyond every commissioned project sits a larger promise: to leave the audience with something that changes the way they see the world — and sometimes, themselves.
+              </p>
+              <div class="value-card-note">Illuminating stories that leave a lasting mark.</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 04 — WHERE FILMMAKING MEETS AI (Interactive Before/After)
+           ================================================================= -->
+      <section class="about-scene" id="filmmaking-meets-ai" aria-labelledby="hybrid-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">04 / Where Filmmaking Meets AI</p>
+              <h2 class="about-heading" id="hybrid-title">
+                Technology is our canvas. <em>Story is our art.</em>
+              </h2>
+            </div>
+            <p class="about-lead">
+              Artificial Intelligence is redefining how stories are imagined and brought to life. We don&rsquo;t use AI to replace creativity — we use it to amplify cinematic craft.
+            </p>
+          </div>
+
+          <div class="hybrid-controls" data-reveal>
+            <div class="hybrid-mode-tabs" role="group" aria-label="Compare traditional craft and AI visual filmmaking">
+              <button type="button" class="hybrid-mode-btn" data-split="84" aria-pressed="false">Traditional Craft</button>
+              <button type="button" class="hybrid-mode-btn" data-split="50" aria-pressed="true">Hybrid Balance</button>
+              <button type="button" class="hybrid-mode-btn" data-split="16" aria-pressed="false">AI Visual World</button>
+            </div>
+            <p class="hybrid-hint">Drag slider or choose a lens to compare</p>
+          </div>
+
+          <div class="hybrid-stage" id="hybrid-stage" data-reveal>
+            <!-- Layer A: Traditional Live-Action Craft -->
+            <div class="hybrid-layer hybrid-layer-craft">
+              <img
+                src="/assets/about/work-ignis.webp"
+                alt="Live-action commercial shoot for Maruti Suzuki Ignis product film"
+                width="960"
+                height="537"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="hybrid-layer-scrim" aria-hidden="true"></div>
+              <div class="hybrid-caption hybrid-caption-left">
+                <span class="hybrid-caption-kicker">Traditional Filmmaking Craft</span>
+                <strong>Maruti Suzuki Ignis · Live-Action Product Film</strong>
+              </div>
+            </div>
+
+            <!-- Layer B: AI-Powered Visual Storytelling -->
+            <div class="hybrid-layer hybrid-layer-ai">
+              <img
+                src="/assets/about/work-aditya-birla.webp"
+                alt="AI-animated campaign film produced for Aditya Birla Capital Life Insurance"
+                width="960"
+                height="537"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="hybrid-layer-scrim" aria-hidden="true"></div>
+              <div class="hybrid-caption hybrid-caption-right">
+                <span class="hybrid-caption-kicker">AI-Powered Visual Creation</span>
+                <strong>Aditya Birla Capital · AI Animated Campaign</strong>
+              </div>
+            </div>
+
+            <div class="hybrid-divider" aria-hidden="true">
+              <span class="hybrid-handle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 7l-5 5 5 5" />
+                  <path d="M16 7l5 5-5 5" />
+                </svg>
+              </span>
+            </div>
+
+            <input
+              type="range"
+              id="hybrid-range"
+              class="hybrid-range"
+              min="4"
+              max="96"
+              value="50"
+              aria-label="Slide to compare Traditional Filmmaking Craft and AI-Powered Visual Creation"
+            />
+          </div>
+
+          <div class="hybrid-pillars" data-stagger-group>
+            <article class="hybrid-pillar" data-stagger-item>
+              <h3>Traditional Cinema Craft</h3>
+              <p>
+                Direction, cinematography, on-set lighting, performance, editorial rhythm, and theatrical color grading built on three decades of disciplined storytelling.
+              </p>
+              <div class="hybrid-pillar-meta">Brand Films · Leadership Documentaries · Live-Action Commercials</div>
+            </article>
+
+            <article class="hybrid-pillar" data-stagger-item>
+              <h3>AI-Powered Visual Storytelling</h3>
+              <p>
+                Expanding what is visually possible for brands and storytellers — from AI animation and concept worldbuilding to agile visual exploration — always guided by strategic thinking and human narrative craft.
+              </p>
+              <div class="hybrid-pillar-meta">AI Animation · Visual Concepting · Hybrid Production Pipelines</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 05 — HOW WE WORK (Pinned Scroll Timeline on Desktop)
+           ================================================================= -->
+      <section class="about-scene process-scene" id="how-we-work" aria-labelledby="process-title">
+        <div class="process-pin-wrap" id="process-pin-wrap">
+          <div class="process-layout">
+            <div class="process-rail-head">
+              <div>
+                <p class="about-kicker">05 / How We Work</p>
+                <h2 class="about-heading" id="process-title">
+                  From first conversation to <em>final light.</em>
+                </h2>
+              </div>
+              <p class="about-lead">
+                Every meaningful project begins with a conversation, not a quotation — then moves through a unified creative pipeline under one roof.
+              </p>
+
+              <div class="process-meter" aria-hidden="true">
+                <div class="process-meter-label">
+                  <span>Production Chapter</span>
+                  <strong id="process-active-label">01 / 05</strong>
+                </div>
+                <div class="process-meter-track">
+                  <div class="process-meter-fill" id="process-meter-fill"></div>
+                </div>
+              </div>
+
+              <div class="process-nav-list" role="group" aria-label="Jump to production step">
+                <button type="button" class="process-step-btn is-active" data-step="0">01 Conversation</button>
+                <button type="button" class="process-step-btn" data-step="1">02 Story</button>
+                <button type="button" class="process-step-btn" data-step="2">03 Production</button>
+                <button type="button" class="process-step-btn" data-step="3">04 Post</button>
+                <button type="button" class="process-step-btn" data-step="4">05 Delivery</button>
+              </div>
+            </div>
+
+            <ol class="process-steps">
+              <li class="process-step is-active" data-step-index="0">
+                <span class="process-step-num">01</span>
+                <div>
+                  <h3>Conversation &amp; Discovery</h3>
+                  <p>
+                    &ldquo;Every meaningful project begins with a conversation, not a quotation.&rdquo; We start by listening closely to your business goals, audience, and the human truth waiting at the center of the brief.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-step" data-step-index="1">
+                <span class="process-step-num">02</span>
+                <div>
+                  <h3>Story Architecture &amp; Treatment</h3>
+                  <p>
+                    We distill strategy into narrative — crafting scripts, director&rsquo;s treatments, storyboards, and visual lookbooks so every stakeholder sees and feels the film before production begins.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-step" data-step-index="2">
+                <span class="process-step-num">03</span>
+                <div>
+                  <h3>Live-Action &amp; AI Production</h3>
+                  <p>
+                    Whether live-action cinema capture, AI-powered visual creation, or a seamless hybrid pipeline, we bring the script to life with disciplined direction, lighting, and visual worldbuilding.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-step" data-step-index="3">
+                <span class="process-step-num">04</span>
+                <div>
+                  <h3>Edit, VFX &amp; Color Grade</h3>
+                  <p>
+                    Rhythm-driven editorial assembly, visual effects compositing, bespoke sound design, and theatrical color grading ensure the finished film carries emotional depth and unmistakable polish.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-step" data-step-index="4">
+                <span class="process-step-num">05</span>
+                <div>
+                  <h3>Mastering &amp; Delivery</h3>
+                  <p>
+                    Every cut is mastered across aspect ratios and formats — ready for brand launches, leadership keynotes, broadcast, digital campaigns, and cinema screenings.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 06 — BY THE NUMBERS (Strictly Verified PDF Stats)
+           ================================================================= -->
+      <section class="about-scene" id="by-the-numbers" aria-labelledby="numbers-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">06 / By the Numbers</p>
+              <h2 class="about-heading" id="numbers-title">
+                Three decades <em>in the making.</em>
+              </h2>
+            </div>
+            <p class="about-lead">
+              Fire Light Films stands on founder Priya Kumar&rsquo;s documented body of storytelling across books, global stages, and screen adaptations.
+            </p>
+          </div>
+
+          <div class="numbers-grid" data-stagger-group>
+            <div class="number-card" data-stagger-item>
+              <span class="number-value" data-counter="30" data-suffix="+">30+</span>
+              <p class="number-label">Years of Storytelling</p>
+              <p class="number-sub">Across books, films, and live audiences</p>
+            </div>
+
+            <div class="number-card" data-stagger-item>
+              <span class="number-value" data-counter="19" data-suffix="">19</span>
+              <p class="number-label">Books Published</p>
+              <p class="number-sub">Authored by founder Priya Kumar</p>
+            </div>
+
+            <div class="number-card" data-stagger-item>
+              <span class="number-value" data-counter="46" data-suffix="">46</span>
+              <p class="number-label">International Book Awards</p>
+              <p class="number-sub">Global recognition for narrative craft</p>
+            </div>
+
+            <div class="number-card" data-stagger-item>
+              <span class="number-value" data-counter="52" data-suffix="+">52+</span>
+              <p class="number-label">Countries of Readership</p>
+              <p class="number-sub">Stories reaching audiences worldwide</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 07 — SELECTED WORK & CLIENTS STRIP
+           ================================================================= -->
+      <section class="about-scene" id="selected-work" aria-labelledby="work-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">07 / Selected Work &amp; Clients</p>
+              <h2 class="about-heading" id="work-title">
+                Stories brought <em>into the light.</em>
+              </h2>
+            </div>
+            <div class="about-actions">
+              <a class="cta-film-btn" href="/work/">Explore Full Portfolio</a>
+            </div>
+          </div>
+
+          <div class="clients-roster" aria-label="Featured clients and productions" data-reveal>
+            <span>Maruti Suzuki</span>
+            <span class="roster-sep" aria-hidden="true">·</span>
+            <span>ZEE5 Original</span>
+            <span class="roster-sep" aria-hidden="true">·</span>
+            <span>Aditya Birla Capital Life Insurance</span>
+            <span class="roster-sep" aria-hidden="true">·</span>
+            <span>Godrej</span>
+            <span class="roster-sep" aria-hidden="true">·</span>
+            <span>Cafe Holiday Versova</span>
+            <span class="roster-sep" aria-hidden="true">·</span>
+            <span>The Genius Code</span>
+          </div>
+
+          <div class="work-strip-grid" data-stagger-group>
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-ignis.webp"
+                  alt="Maruti Suzuki Ignis product film still"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">Maruti Suzuki · Product Film</span>
+                <h3>Maruti Suzuki Ignis</h3>
+                <p>A car shoot showcasing the Ignis, from its distinctive headlights to its compact profile.</p>
+              </div>
+            </a>
+
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-aditya-birla.webp"
+                  alt="Aditya Birla Capital Life Insurance AI animation still"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">Aditya Birla Capital · AI Animation</span>
+                <h3>Aditya Birla Insurance</h3>
+                <p>An AI-animated insurance campaign about a penguin family protecting its chick.</p>
+              </div>
+            </a>
+
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-final-call.webp"
+                  alt="The Final Call ZEE5 Original series official artwork"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">ZEE5 Original · Official Trailer</span>
+                <h3>The Final Call</h3>
+                <p>Suspense series created from Priya Kumar&rsquo;s story, starring Arjun Rampal aboard a passenger flight.</p>
+              </div>
+            </a>
+
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-godrej.webp"
+                  alt="Godrej festive commercial campaign still"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">Godrej · Commercial</span>
+                <h3>Godrej Ad</h3>
+                <p>A festive gifting campaign featuring Godrej digital locks and gift vouchers.</p>
+              </div>
+            </a>
+
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-am-naik.webp"
+                  alt="The Man Who Built Tomorrow biography trailer for A. M. Naik"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">Biography · Book Trailer</span>
+                <h3>A. M. Naik Book Promo</h3>
+                <p>A cinematic trailer for <em>The Man Who Built Tomorrow</em>, a biography of A. M. Naik.</p>
+              </div>
+            </a>
+
+            <a class="work-card" href="/work/#video" data-stagger-item>
+              <div class="work-card-media">
+                <img
+                  src="/assets/about/work-cafe-holiday.webp"
+                  alt="Cafe Holiday Versova food film still"
+                  width="960"
+                  height="537"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="work-card-body">
+                <span class="work-card-meta">Cafe Holiday · Food Film</span>
+                <h3>Cafe Holiday Versova</h3>
+                <p>An intimate look inside the Versova caf&eacute;, from the dining room to the food on the table.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 08 — MEET THE TEAM TEASER
+           ================================================================= -->
+      <section class="about-scene" id="meet-the-team" aria-labelledby="team-teaser-title">
+        <div class="about-scene-inner">
+          <div class="about-scene-head" data-reveal>
+            <div>
+              <p class="about-kicker">08 / The Storytellers&rsquo; Circle</p>
+              <h2 class="about-heading" id="team-teaser-title">
+                Eight different minds. <em>One shared fire.</em>
+              </h2>
+            </div>
+            <p class="about-lead">
+              Different perspectives make better stories. Take a seat around the fire and meet the eight people behind every frame at Fire Light Films.
+            </p>
+          </div>
+
+          <div class="team-teaser-grid" data-stagger-group>
+            <a class="team-mini-card" href="/team/#directory" data-stagger-item>
+              <div class="team-mini-photo">
+                <img src="/assets/team/portraits/priya.webp" alt="Priya Kumar, Author and Storyteller" width="480" height="600" loading="lazy" decoding="async" />
+              </div>
+              <div class="team-mini-copy">
+                <strong>Priya Kumar</strong>
+                <span>Author &amp; Storyteller</span>
+              </div>
+            </a>
+
+            <a class="team-mini-card" href="/team/#directory" data-stagger-item>
+              <div class="team-mini-photo">
+                <img src="/assets/team/portraits/aakash.webp" alt="Aakash Patil, Creative Head" width="480" height="600" loading="lazy" decoding="async" />
+              </div>
+              <div class="team-mini-copy">
+                <strong>Aakash Patil</strong>
+                <span>Creative Head</span>
+              </div>
+            </a>
+
+            <a class="team-mini-card" href="/team/#directory" data-stagger-item>
+              <div class="team-mini-photo">
+                <img src="/assets/team/portraits/seema.webp" alt="Seema M., Head of Client Servicing" width="480" height="600" loading="lazy" decoding="async" />
+              </div>
+              <div class="team-mini-copy">
+                <strong>Seema M.</strong>
+                <span>Head – Client Servicing</span>
+              </div>
+            </a>
+
+            <a class="team-mini-card" href="/team/#directory" data-stagger-item>
+              <div class="team-mini-photo">
+                <img src="/assets/team/portraits/meher.webp" alt="Meherunnisa Khateeb, Head of Content" width="480" height="600" loading="lazy" decoding="async" />
+              </div>
+              <div class="team-mini-copy">
+                <strong>Meherunnisa Khateeb</strong>
+                <span>Head of Content</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="about-actions" data-reveal>
+            <a class="cta-film-btn" href="/team/">Meet All 8 Team Members</a>
+            <a class="studio-secondary-btn" href="/services/">View Studio Capabilities</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCENE 09 — FOUNDER LETTER & CLOSING CTA
+           ================================================================= -->
+      <section class="about-scene closing-scene" id="lets-talk" aria-labelledby="closing-title">
+        <div class="about-scene-inner">
+          <div class="closing-grid">
+            <article class="founder-letter" data-reveal aria-label="A letter from Priya Kumar">
+              <p class="about-kicker">09 / A Letter From My Desk</p>
+              <ul class="founder-letter-lines">
+                <li>If you&rsquo;re here because you need a film, I&rsquo;d love to make one for you.</li>
+                <li>If you&rsquo;re here because you have something important to say, then we already have something in common.</li>
+                <li class="is-highlight">Every meaningful project begins with a conversation, not a quotation.</li>
+                <li>I look forward to hearing your story.</li>
+              </ul>
+              <div class="founder-signature">
+                <strong>Priya Kumar</strong>
+                <span>Founder &amp; Creative Director · Fire Light Films</span>
+              </div>
+            </article>
+
+            <div class="closing-cta-panel" data-reveal>
+              <p class="about-kicker">Start Your Next Production</p>
+              <h2 id="closing-title">Let&rsquo;s tell <em>your story.</em></h2>
+              <p class="about-lead">
+                Whether you are commissioning a brand film, a leadership documentary, a commercial campaign, or an AI-powered visual production, let&rsquo;s start with a conversation.
+              </p>
+
+              <div class="about-actions">
+                <a class="cta-film-btn" href="/contact/">Start a Conversation</a>
+                <a class="studio-secondary-btn" href="/work/">Watch Selected Work</a>
+              </div>
+
+              <div class="closing-studio-details">
+                <div>
+                  <span class="closing-detail-label">Mumbai Studio</span>
+                  <p>Sunshine Building, 303,<br />Andheri W, Mumbai, 400053</p>
+                </div>
+                <div>
+                  <span class="closing-detail-label">Direct Contact</span>
+                  <p>
+                    <a href="tel:+919867446301">+91 98674 46301</a><br />
+                    <a href="mailto:info@firelightfilms.com">info@firelightfilms.com</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared route footer with active-state indicator for About -->
+      <footer class="route-footer">
+        <span>&copy; 2026 Fire Light Films — Illuminating stories that leave a lasting mark.</span>
+        <nav aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a aria-current="page" href="/about/">About</a>
+          <a href="/work/">Work</a>
+          <a href="/services/">Services</a>
+          <a href="/team/">Team</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>

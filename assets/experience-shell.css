@@ -1,0 +1,59 @@
+/* Shared shell overrides for standalone experiences (/work and /team) */
+body.experience-shell {
+  margin: 0;
+  background: var(--bg-obsidian);
+  color: var(--ivory);
+  overflow-x: hidden;
+}
+
+body.experience-shell .site-header {
+  background: rgba(8, 7, 6, 0.9);
+  border-bottom: 1px solid rgba(244, 233, 215, 0.1);
+}
+
+/* Portfolio /work subpage layout offsets below shared header */
+body.experience-shell .work-page .topbar {
+  top: var(--header-height);
+  z-index: 60;
+}
+
+body.experience-shell .work-page #landing-stage {
+  padding-top: calc(var(--header-height) + 18px);
+}
+
+body.experience-shell .work-page .rc-tl,
+body.experience-shell .work-page .rc-tr {
+  top: calc(var(--header-height) + 22px);
+}
+
+body.experience-shell .work-page .folder-content {
+  padding-top: calc(var(--header-height) + 96px);
+}
+
+body.experience-shell .work-page .design-shell {
+  padding-top: calc(var(--header-height) + 96px);
+}
+
+@media (max-width: 760px) {
+  body.experience-shell .work-page .folder-content {
+    padding-top: calc(var(--header-height) + 106px);
+  }
+
+  body.experience-shell .work-page .design-shell {
+    padding-top: calc(var(--header-height) + 106px);
+  }
+}
+
+body.experience-shell .work-page .editor-drawer {
+  top: var(--header-height);
+  height: calc(100dvh - var(--header-height));
+}
+
+body.experience-shell .work-page .lightbox-close {
+  top: calc(var(--header-height) + 18px);
+}
+
+/* Team /team subpage layout offsets below shared header */
+body.experience-shell .team-page {
+  padding-top: var(--header-height);
+}

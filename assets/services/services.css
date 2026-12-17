@@ -1,0 +1,1564 @@
+/* ==========================================================================
+   FIRE LIGHT FILMS — SERVICES PAGE STYLES
+   Extends /assets/main.css tokens exclusively (no new fonts or palette).
+   ========================================================================== */
+
+.services-page {
+  --svc-max: 1220px;
+  --svc-pad-x: clamp(20px, 5.5vw, 80px);
+  --svc-pad-y: clamp(64px, 9.5vh, 118px);
+  background: var(--bg-obsidian);
+  color: var(--ivory);
+  position: relative;
+}
+
+/* Top scroll progress hairline anchored beneath shared header */
+.svc-progress-track {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 118;
+  background: rgba(244, 233, 215, 0.06);
+  pointer-events: none;
+}
+
+.svc-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--fire-orange), var(--fire-gold));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Shared scene container & typographic cadence */
+.svc-scene {
+  position: relative;
+  border-top: 1px solid rgba(244, 233, 215, 0.09);
+}
+
+.svc-scene-inner {
+  max-width: var(--svc-max);
+  margin: 0 auto;
+  padding: var(--svc-pad-y) var(--svc-pad-x);
+}
+
+.svc-kicker {
+  margin: 0 0 14px;
+  font: var(--fw-ui) var(--fs-label)/var(--lh-label) var(--font-sans);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-heading {
+  margin: 0;
+  color: var(--title-color);
+  text-wrap: balance;
+}
+
+.svc-heading em {
+  font-style: italic;
+  color: var(--fire-gold);
+}
+
+.svc-lead {
+  margin: 0;
+  color: var(--ivory-muted);
+  max-width: 60ch;
+}
+
+.svc-scene-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.svc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.svc-actions .cta-film-btn,
+.svc-actions .studio-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SCENE 01 — HERO (Cinematic opening + Three.js ambient embers)
+   ========================================================================== */
+.svc-hero {
+  position: relative;
+  min-height: calc(100dvh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+  border-top: none;
+}
+
+.svc-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #060504;
+}
+
+.svc-hero-media img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(74%, 980px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 22%;
+  opacity: 0.86;
+  filter: saturate(0.95) contrast(1.06);
+  transform: scale(1.02);
+  will-change: transform;
+}
+
+.svc-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 52% at 74% 38%, rgba(255, 117, 24, 0.14) 0%, rgba(8, 7, 6, 0) 68%),
+    linear-gradient(90deg, #080706 0%, rgba(8, 7, 6, 0.96) 34%, rgba(8, 7, 6, 0.56) 62%, rgba(8, 7, 6, 0.18) 100%),
+    linear-gradient(180deg, rgba(8, 7, 6, 0.55) 0%, rgba(8, 7, 6, 0.08) 38%, rgba(8, 7, 6, 0.9) 88%, #080706 100%);
+}
+
+.svc-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+.svc-hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: var(--svc-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(68px, 10vh, 124px) var(--svc-pad-x) clamp(44px, 6.5vh, 78px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+}
+
+.svc-hero-title {
+  margin: 0 0 22px;
+  font: var(--fw-display) clamp(2.5rem, 5.4vw, 4.9rem)/1.02 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--title-color);
+  max-width: 15ch;
+  text-wrap: balance;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.72);
+}
+
+.svc-hero-title em {
+  font-style: italic;
+  color: var(--fire-gold);
+}
+
+.svc-hero-lead {
+  margin: 0 0 28px;
+  font: var(--fw-body) clamp(1rem, 1.25vw, 1.125rem)/1.68 var(--font-sans);
+  color: rgba(244, 233, 215, 0.88);
+  max-width: 48ch;
+}
+
+.svc-hero-rail {
+  justify-self: end;
+  display: grid;
+  gap: 16px;
+  max-width: 300px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 233, 215, 0.14);
+  background: linear-gradient(180deg, rgba(17, 13, 10, 0.78), rgba(10, 8, 6, 0.86));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.svc-hero-rail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(244, 233, 215, 0.1);
+}
+
+.svc-hero-rail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.svc-hero-rail-label {
+  font: var(--fw-ui) 0.66rem/1.2 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-hero-rail-value {
+  font: var(--fw-body) 0.9rem/1.45 var(--font-sans);
+  color: var(--ivory);
+}
+
+.svc-scroll-cue {
+  position: relative;
+  z-index: 3;
+  max-width: var(--svc-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--svc-pad-x) 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: var(--fw-ui) var(--fs-label)/1 var(--font-sans);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+
+.svc-scroll-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--fire-orange), transparent);
+}
+
+/* ==========================================================================
+   SCENE 02 — SERVICES OVERVIEW ("WHAT WE DO" — 8 Core Capabilities)
+   ========================================================================== */
+.svc-overview {
+  background:
+    radial-gradient(ellipse 68% 44% at 14% 12%, rgba(255, 117, 24, 0.08), transparent 72%),
+    var(--bg-obsidian);
+}
+
+.svc-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.svc-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.svc-filter-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(244, 233, 215, 0.03);
+  color: var(--ivory-muted);
+  font: var(--fw-ui) 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease-cinematic), border-color 0.25s var(--ease-cinematic), color 0.25s var(--ease-cinematic);
+}
+
+.svc-filter-btn:hover {
+  color: var(--title-color);
+  border-color: rgba(243, 164, 74, 0.45);
+}
+
+.svc-filter-btn.is-active {
+  background: rgba(255, 117, 24, 0.16);
+  border-color: rgba(255, 117, 24, 0.65);
+  color: var(--title-color);
+}
+
+.svc-filter-btn:focus-visible {
+  outline: 2px solid var(--fire-gold);
+  outline-offset: 2px;
+}
+
+.svc-filter-count {
+  font: var(--fw-ui) 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+
+.svc-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.svc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--line-subtle);
+  background: linear-gradient(180deg, rgba(23, 18, 14, 0.88), rgba(14, 10, 8, 0.94));
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-cinematic), border-color 0.35s var(--ease-cinematic), box-shadow 0.35s var(--ease-cinematic);
+}
+
+.svc-card[hidden] {
+  display: none;
+}
+
+.svc-card:hover,
+.svc-card:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(255, 117, 24, 0.52);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44), 0 0 24px rgba(255, 117, 24, 0.08);
+}
+
+.svc-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.svc-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-cinematic), filter 0.45s var(--ease-cinematic);
+}
+
+.svc-card:hover .svc-card-media img,
+.svc-card:focus-within .svc-card-media img {
+  transform: scale(1.06);
+  filter: contrast(1.05);
+}
+
+.svc-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 7, 6, 0.04) 40%, rgba(14, 10, 8, 0.88) 100%);
+  pointer-events: none;
+}
+
+.svc-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 18px 20px 20px;
+}
+
+.svc-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: var(--fw-ui) 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-card-cat {
+  color: var(--ivory-soft);
+}
+
+.svc-card-title {
+  margin: 0 0 8px;
+  font: var(--fw-display) clamp(1.3rem, 1.55vw, 1.52rem)/1.12 var(--font-display);
+  color: var(--title-color);
+  letter-spacing: -0.015em;
+}
+
+.svc-card-benefit {
+  margin: 0 0 14px;
+  font: var(--fw-body) 0.875rem/1.56 var(--font-sans);
+  color: var(--ivory-muted);
+}
+
+/* Hover / focus reveal of key deliverables */
+.svc-card-deliverables {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 233, 215, 0.1);
+}
+
+.svc-card-deliv-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font: var(--fw-body) 0.78rem/1.42 var(--font-sans);
+  color: var(--ivory-soft);
+  transition: color 0.3s var(--ease-cinematic);
+}
+
+.svc-card:hover .svc-card-deliv-list,
+.svc-card:focus-within .svc-card-deliv-list {
+  color: var(--ivory);
+}
+
+.svc-card-deliv-list li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.svc-card-deliv-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--fire-orange);
+}
+
+.svc-card-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--fw-ui) 0.68rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+  text-decoration: none;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.svc-card-jump:hover,
+.svc-card-jump:focus-visible {
+  color: var(--title-color);
+  gap: 10px;
+}
+
+/* ==========================================================================
+   SCENE 03 — SERVICE DEEP-DIVES (Alternating Editorial Film Scenes)
+   ========================================================================== */
+.svc-deep-dives {
+  background: linear-gradient(180deg, var(--bg-obsidian) 0%, #0d0a08 50%, var(--bg-obsidian) 100%);
+}
+
+.svc-deep-list {
+  display: grid;
+  gap: clamp(40px, 6.5vh, 72px);
+}
+
+.svc-deep-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 4.5vw, 60px);
+  align-items: center;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 22px;
+  border: 1px solid var(--line-subtle);
+  background: linear-gradient(180deg, rgba(23, 18, 14, 0.72), rgba(14, 10, 8, 0.86));
+  scroll-margin-top: calc(var(--header-height) + 28px);
+  transition: border-color 0.35s var(--ease-cinematic);
+}
+
+.svc-deep-row:hover {
+  border-color: rgba(243, 164, 74, 0.34);
+}
+
+.svc-deep-row.is-reversed .svc-deep-media {
+  order: 2;
+}
+
+.svc-deep-row.is-reversed .svc-deep-copy {
+  order: 1;
+}
+
+.svc-deep-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(244, 233, 215, 0.12);
+  background: var(--bg-surface);
+}
+
+.svc-deep-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  will-change: transform;
+}
+
+.svc-deep-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(8, 7, 6, 0.62) 100%);
+  pointer-events: none;
+}
+
+.svc-deep-frame-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 2;
+  font: var(--fw-ui) 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 233, 215, 0.88);
+}
+
+.svc-deep-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.svc-deep-eyebrow {
+  margin: 0;
+  font: var(--fw-ui) 0.68rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-deep-title {
+  margin: 0;
+  font: var(--fw-display) clamp(1.8rem, 2.8vw, 2.5rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--title-color);
+  text-wrap: balance;
+}
+
+.svc-deep-desc {
+  margin: 0;
+  font: var(--fw-body) 0.96rem/1.68 var(--font-sans);
+  color: var(--ivory-muted);
+}
+
+.svc-deep-for {
+  margin: 0;
+  font: var(--fw-body) 0.88rem/1.58 var(--font-sans);
+  color: var(--ivory-soft);
+}
+
+.svc-deep-for strong {
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.svc-deep-includes {
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 233, 215, 0.11);
+}
+
+.svc-deep-includes-label {
+  display: block;
+  margin-bottom: 10px;
+  font: var(--fw-ui) 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+
+.svc-deep-includes-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.svc-deep-includes-grid li {
+  position: relative;
+  padding-left: 14px;
+  font: var(--fw-body) 0.84rem/1.45 var(--font-sans);
+  color: var(--ivory);
+}
+
+.svc-deep-includes-grid li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fire-orange);
+}
+
+.svc-deep-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.svc-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--fw-ui) 0.74rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 212, 138, 0.34);
+  padding-bottom: 4px;
+  transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
+}
+
+.svc-work-link:hover,
+.svc-work-link:focus-visible {
+  color: var(--title-color);
+  border-color: var(--fire-orange);
+  gap: 12px;
+}
+
+.svc-brief-link {
+  font: var(--fw-ui) 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.svc-brief-link:hover,
+.svc-brief-link:focus-visible {
+  color: var(--title-color);
+}
+
+/* ==========================================================================
+   MID-PAGE CTA BAND (Direct echo of PDF Page 2 conversion strip)
+   ========================================================================== */
+.svc-mid-cta {
+  background:
+    radial-gradient(ellipse 64% 90% at 22% 50%, rgba(255, 117, 24, 0.18), transparent 72%),
+    linear-gradient(135deg, #1b120b 0%, #100b08 60%, #160f0a 100%);
+}
+
+.svc-mid-cta-inner {
+  max-width: var(--svc-max);
+  margin: 0 auto;
+  padding: clamp(36px, 5vh, 54px) var(--svc-pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.svc-mid-cta-copy h2 {
+  margin: 0 0 8px;
+  font: var(--fw-display) clamp(1.65rem, 2.8vw, 2.4rem)/1.12 var(--font-display);
+  color: var(--title-color);
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.svc-mid-cta-copy p {
+  margin: 0;
+  color: var(--ivory-muted);
+  font: var(--fw-body) 0.94rem/1.55 var(--font-sans);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   SCENE 04 — WHERE FILMMAKING MEETS AI ("AI STUDIO")
+   ========================================================================== */
+.svc-ai-studio {
+  background:
+    radial-gradient(ellipse 60% 45% at 84% 20%, rgba(255, 117, 24, 0.11), transparent 70%),
+    var(--bg-obsidian);
+}
+
+.svc-ai-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+
+.svc-hybrid-stage {
+  --split: 52%;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 233, 215, 0.16);
+  background: var(--bg-surface);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+.svc-hybrid-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.svc-hybrid-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.svc-hybrid-after {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.svc-hybrid-label {
+  position: absolute;
+  bottom: 16px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(8, 7, 6, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 233, 215, 0.16);
+  font: var(--fw-ui) 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--title-color);
+  pointer-events: none;
+}
+
+.svc-hybrid-label-left {
+  left: 16px;
+}
+
+.svc-hybrid-label-right {
+  right: 16px;
+  border-color: rgba(255, 117, 24, 0.45);
+  color: var(--fire-gold);
+}
+
+.svc-hybrid-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: linear-gradient(180deg, var(--fire-gold), var(--fire-orange), var(--fire-gold));
+  z-index: 4;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.svc-hybrid-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(17, 13, 10, 0.92);
+  border: 1.5px solid var(--fire-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 117, 24, 0.35);
+  display: grid;
+  place-items: center;
+  color: var(--fire-gold);
+  font-size: 0.85rem;
+}
+
+.svc-hybrid-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+.svc-hybrid-range:focus-visible ~ .svc-hybrid-divider .svc-hybrid-knob {
+  outline: 2px solid var(--fire-gold);
+  outline-offset: 4px;
+}
+
+.svc-hybrid-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.svc-hybrid-mode-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(244, 233, 215, 0.03);
+  color: var(--ivory-muted);
+  font: var(--fw-ui) 0.68rem/1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.svc-hybrid-mode-btn.is-active,
+.svc-hybrid-mode-btn:hover {
+  border-color: rgba(255, 117, 24, 0.6);
+  background: rgba(255, 117, 24, 0.14);
+  color: var(--title-color);
+}
+
+.svc-ai-pillars {
+  display: grid;
+  gap: 16px;
+}
+
+.svc-ai-pillar {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(23, 18, 14, 0.62);
+}
+
+.svc-ai-pillar h3 {
+  margin: 0 0 6px;
+  font: var(--fw-display) 1.38rem/1.15 var(--font-display);
+  color: var(--title-color);
+}
+
+.svc-ai-pillar p {
+  margin: 0;
+  font: var(--fw-body) 0.9rem/1.58 var(--font-sans);
+  color: var(--ivory-muted);
+}
+
+/* 5-Stage AI Studio Strip (PDF Page 2) */
+.svc-ai-pipeline-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.svc-ai-pipeline-head h3 {
+  margin: 0;
+  font: var(--fw-display) clamp(1.5rem, 2.2vw, 1.95rem)/1.12 var(--font-display);
+  color: var(--title-color);
+}
+
+.svc-ai-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.svc-ai-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(17, 13, 10, 0.85);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-cinematic), border-color 0.35s var(--ease-cinematic);
+}
+
+.svc-ai-stage:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 117, 24, 0.5);
+}
+
+.svc-ai-stage-media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.svc-ai-stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-cinematic);
+}
+
+.svc-ai-stage:hover .svc-ai-stage-media img {
+  transform: scale(1.06);
+}
+
+.svc-ai-stage-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.svc-ai-stage-num {
+  font: var(--fw-ui) 0.64rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-ai-stage-title {
+  margin: 0;
+  font: var(--fw-ui) 0.8rem/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--title-color);
+}
+
+.svc-ai-stage-desc {
+  margin: 0;
+  font: var(--fw-body) 0.8rem/1.48 var(--font-sans);
+  color: var(--ivory-soft);
+}
+
+/* ==========================================================================
+   SCENE 05 — OUR PROCESS (Pinned 6-Step Scroll Timeline on Desktop)
+   ========================================================================== */
+.svc-process {
+  background: linear-gradient(180deg, #0d0a08 0%, var(--bg-obsidian) 100%);
+}
+
+.svc-process-pin {
+  min-height: calc(100dvh - var(--header-height));
+  display: flex;
+  align-items: center;
+}
+
+.svc-process-pin .svc-scene-inner {
+  width: 100%;
+  padding-top: clamp(32px, 4.5vh, 56px);
+  padding-bottom: clamp(32px, 4.5vh, 56px);
+}
+
+.svc-process-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.svc-process-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.svc-process-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.svc-process-active-num {
+  font: var(--fw-display) clamp(2.6rem, 4vw, 3.6rem)/1 var(--font-display);
+  color: var(--fire-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-process-active-total {
+  font: var(--fw-ui) 0.78rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--ivory-soft);
+}
+
+.svc-process-active-caption {
+  margin: 0;
+  font: var(--fw-body) 0.92rem/1.58 var(--font-sans);
+  color: var(--ivory-muted);
+  min-height: 3.1em;
+}
+
+.svc-process-rail-wrap {
+  position: relative;
+  padding-left: 28px;
+}
+
+.svc-process-rail-track {
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: rgba(244, 233, 215, 0.12);
+}
+
+.svc-process-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--fire-orange), var(--fire-gold));
+  transform-origin: top center;
+  transform: scaleY(0.16);
+  will-change: transform;
+}
+
+.svc-process-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.svc-process-step {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 233, 215, 0.08);
+  background: rgba(17, 13, 10, 0.5);
+  transition: background-color 0.3s var(--ease-cinematic), border-color 0.3s var(--ease-cinematic), opacity 0.3s var(--ease-cinematic);
+  opacity: 0.62;
+}
+
+.svc-process-step::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(244, 233, 215, 0.28);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svc-process-step.is-active {
+  opacity: 1;
+  border-color: rgba(255, 117, 24, 0.5);
+  background: linear-gradient(180deg, rgba(28, 20, 14, 0.92), rgba(17, 13, 10, 0.92));
+}
+
+.svc-process-step.is-active::before {
+  background: var(--fire-orange);
+  border-color: var(--fire-gold);
+  box-shadow: 0 0 12px rgba(255, 117, 24, 0.65);
+}
+
+.svc-process-step.is-past {
+  opacity: 0.85;
+}
+
+.svc-process-step.is-past::before {
+  background: var(--fire-amber);
+  border-color: var(--fire-amber);
+}
+
+.svc-process-step-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: clamp(11px, 1.35vh, 16px) 18px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  cursor: pointer;
+  color: inherit;
+}
+
+.svc-process-step-btn:focus-visible {
+  outline: 2px solid var(--fire-gold);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.svc-process-num {
+  font: var(--fw-ui) 0.72rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--fire-gold);
+}
+
+.svc-process-step-content h3 {
+  margin: 0 0 3px;
+  font: var(--fw-display) clamp(1.22rem, 1.55vw, 1.48rem)/1.12 var(--font-display);
+  color: var(--title-color);
+}
+
+.svc-process-step-content p {
+  margin: 0;
+  font: var(--fw-body) 0.86rem/1.48 var(--font-sans);
+  color: var(--ivory-muted);
+}
+
+/* ==========================================================================
+   SCENE 06 — WHY CHOOSE FIRE LIGHT FILMS & WHO WE WORK WITH
+   ========================================================================== */
+.svc-why {
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 10%, rgba(255, 117, 24, 0.08), transparent 72%),
+    var(--bg-obsidian);
+}
+
+.svc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(44px, 7vh, 72px);
+}
+
+.svc-why-card {
+  padding: 26px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line-subtle);
+  background: linear-gradient(180deg, rgba(23, 18, 14, 0.78), rgba(13, 10, 8, 0.9));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.35s var(--ease-cinematic), border-color 0.35s var(--ease-cinematic);
+}
+
+.svc-why-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 117, 24, 0.48);
+}
+
+.svc-why-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.svc-why-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--fire-orange);
+  flex-shrink: 0;
+}
+
+.svc-why-num {
+  font: var(--fw-ui) 0.68rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  color: var(--ivory-soft);
+}
+
+.svc-why-card h3 {
+  margin: 0;
+  font: var(--fw-display) 1.5rem/1.12 var(--font-display);
+  color: var(--title-color);
+}
+
+.svc-why-card p {
+  margin: 0;
+  font: var(--fw-body) 0.92rem/1.58 var(--font-sans);
+  color: var(--ivory-muted);
+}
+
+/* Who We Work With / Selected Real Commissions */
+.svc-clients-wrap {
+  padding-top: clamp(32px, 5vh, 48px);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.svc-clients-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.svc-clients-head h3 {
+  margin: 0;
+  font: var(--fw-display) clamp(1.7rem, 2.6vw, 2.35rem)/1.1 var(--font-display);
+  color: var(--title-color);
+}
+
+.svc-clients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.svc-client-tile {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--line-subtle);
+  background: rgba(17, 13, 10, 0.85);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.32s var(--ease-cinematic), border-color 0.32s var(--ease-cinematic);
+}
+
+.svc-client-tile:hover,
+.svc-client-tile:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(255, 117, 24, 0.55);
+}
+
+.svc-client-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.svc-client-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-cinematic);
+}
+
+.svc-client-tile:hover .svc-client-thumb img {
+  transform: scale(1.06);
+}
+
+.svc-client-info {
+  padding: 12px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.svc-client-sector {
+  font: var(--fw-ui) 0.6rem/1.2 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-client-name {
+  font: var(--fw-display) 1.08rem/1.15 var(--font-display);
+  color: var(--title-color);
+}
+
+/* ==========================================================================
+   SCENE 07 — FAQ ACCORDION
+   ========================================================================== */
+.svc-faq {
+  background: linear-gradient(180deg, var(--bg-obsidian) 0%, #0e0a07 100%);
+}
+
+.svc-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: start;
+}
+
+.svc-faq-list {
+  display: grid;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.svc-faq-item {
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.svc-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 22px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  color: var(--title-color);
+  font: var(--fw-display) clamp(1.28rem, 1.75vw, 1.56rem)/1.22 var(--font-display);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.svc-faq-trigger:hover {
+  color: var(--fire-gold);
+}
+
+.svc-faq-trigger:focus-visible {
+  outline: 2px solid var(--fire-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.svc-faq-plus {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.svc-faq-plus::before,
+.svc-faq-plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: var(--fire-gold);
+  transform: translate(-50%, -50%);
+  transition: transform 0.28s var(--ease-cinematic), opacity 0.28s ease;
+}
+
+.svc-faq-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.svc-faq-trigger[aria-expanded='true'] .svc-faq-plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.svc-faq-panel {
+  padding: 0 4px 22px;
+}
+
+.svc-faq-panel[hidden] {
+  display: none;
+}
+
+.svc-faq-panel p {
+  margin: 0;
+  font: var(--fw-body) 0.94rem/1.68 var(--font-sans);
+  color: var(--ivory-muted);
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   SCENE 08 — CLOSING CTA & PROJECT ENQUIRY BAND
+   ========================================================================== */
+.svc-enquiry {
+  background:
+    radial-gradient(ellipse 68% 58% at 24% 34%, rgba(255, 117, 24, 0.14), transparent 70%),
+    linear-gradient(180deg, #0e0a07 0%, #080706 100%);
+}
+
+.svc-enquiry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: start;
+}
+
+.svc-enquiry-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.svc-enquiry-title {
+  margin: 0;
+  font: var(--fw-display) clamp(2.3rem, 4.4vw, 3.8rem)/1.04 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--title-color);
+  text-wrap: balance;
+}
+
+.svc-enquiry-title em {
+  font-style: italic;
+  color: var(--fire-gold);
+}
+
+.svc-studio-meta {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.svc-studio-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.svc-studio-meta-item span {
+  font: var(--fw-ui) 0.66rem/1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fire-gold);
+}
+
+.svc-studio-meta-item a,
+.svc-studio-meta-item address {
+  font: var(--fw-body) 0.96rem/1.55 var(--font-sans);
+  font-style: normal;
+  color: var(--ivory);
+  text-decoration: none;
+}
+
+.svc-studio-meta-item a:hover {
+  color: var(--fire-gold);
+}
+
+.svc-enquiry-card {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 20px;
+  border: 1px solid rgba(244, 233, 215, 0.16);
+  background: linear-gradient(180deg, rgba(23, 18, 14, 0.9), rgba(13, 10, 8, 0.95));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Mobile-first clarity, simplified motion)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .svc-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-ai-pipeline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc-clients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .svc-hero-inner,
+  .svc-scene-head,
+  .svc-deep-row,
+  .svc-ai-grid,
+  .svc-process-layout,
+  .svc-faq-layout,
+  .svc-enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-hero-media img {
+    width: 100%;
+    opacity: 0.48;
+    object-position: 62% 20%;
+  }
+
+  .svc-hero-rail {
+    justify-self: start;
+    max-width: none;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc-hero-rail-row {
+    padding-bottom: 0;
+    border-bottom: none;
+    padding-right: 12px;
+    border-right: 1px solid rgba(244, 233, 215, 0.1);
+  }
+
+  .svc-hero-rail-row:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .svc-deep-row.is-reversed .svc-deep-media,
+  .svc-deep-row.is-reversed .svc-deep-copy {
+    order: initial;
+  }
+
+  .svc-process-pin {
+    min-height: auto;
+    display: block;
+  }
+
+  .svc-process-step {
+    opacity: 1;
+  }
+
+  .svc-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .svc-hero-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-hero-rail-row {
+    border-right: none;
+    padding-right: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(244, 233, 215, 0.1);
+  }
+
+  .svc-hero-rail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .svc-overview-grid,
+  .svc-ai-pipeline-grid,
+  .svc-why-grid,
+  .svc-deep-includes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-clients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-mid-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced motion fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .svc-progress-track {
+    display: none;
+  }
+
+  .svc-hero-media img,
+  .svc-deep-media img,
+  .svc-card,
+  .svc-card-media img,
+  .svc-ai-stage,
+  .svc-why-card,
+  .svc-client-tile {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .svc-process-step {
+    opacity: 1 !important;
+  }
+}

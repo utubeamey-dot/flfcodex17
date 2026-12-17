@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Contact — Fire Light Films</title>
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+    <meta
+      name="description"
+      content="Share your script, launch timeline, or the question you are still shaping. Our producers respond within one business day."
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/cormorant-garamond-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/manrope-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/contact/pigeon-world.webp?v=19"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/contact/pigeon-fg-4k.webp?v=21"
+    />
+    <link rel="stylesheet" href="/assets/main.css" />
+    <link rel="stylesheet" href="/assets/contact/contact.css?v=30" />
+    <script defer src="/assets/experience-menu.js"></script>
+    <script type="module" src="/assets/contact/journey.js?v=33"></script>
+  </head>
+  <body class="route-page">
+    <!-- 3-zone fixed editorial navigation -->
+    <a class="skip-content" href="#content">Skip to content</a>
+    <!-- shared-header -->
+    <header class="site-header" id="site-header">
+      <a href="/" class="brand-lockup" aria-label="Fire Light Films Home">
+        <img
+          src="/assets/logo.webp"
+          alt="Fire Light Films logo"
+          class="brand-logo-img"
+          width="38"
+          height="38"
+        />
+        <span class="brand-wordmark">FIRE LIGHT</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Primary navigation">
+        <a class="chapter-link" href="/">HOME</a>
+        <a class="chapter-link" href="/about/">ABOUT</a>
+        <a class="chapter-link" href="/work/">WORK</a>
+        <a class="chapter-link" href="/services/">SERVICES</a>
+        <a class="chapter-link" href="/team/">TEAM</a>
+        <a class="chapter-link is-active" aria-current="page" href="/contact/"
+          >CONTACT</a
+        >
+      </nav>
+
+      <div class="header-actions">
+        <a class="cta-film-btn" id="open-studio-modal" href="#dragon">
+          Start a Film
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <nav
+      class="mobile-menu"
+      id="mobile-menu"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <a href="/">HOME</a>
+      <a href="/about/">ABOUT</a>
+      <a href="/work/">WORK</a>
+      <a href="/services/">SERVICES</a>
+      <a href="/team/">TEAM</a>
+      <a aria-current="page" href="/contact/">CONTACT</a>
+    </nav>
+    <!-- /shared-header -->
+
+    <main tabindex="-1" class="route-page-panel" id="content">
+      <div class="messengers">
+        <nav class="rail" aria-label="Contact chapters">
+          <span class="rail-label">THE JOURNEY</span
+          ><a
+            href="#welcome"
+            aria-label="welcome"
+            data-nav="welcome"
+            class="active"
+            ><i></i><span>00 · Welcome</span></a
+          ><a href="#pigeon" aria-label="pigeon" data-nav="pigeon"
+            ><i></i><span>01 · Pigeon</span></a
+          ><a href="#owl" aria-label="owl" data-nav="owl"
+            ><i></i><span>02 · Owl</span></a
+          ><a href="#eagle" aria-label="eagle" data-nav="eagle"
+            ><i></i><span>03 · Eagle</span></a
+          ><a href="#dragon" aria-label="dragon" data-nav="dragon"
+            ><i></i><span>04 · Dragon</span></a
+          ><a href="#direct" aria-label="direct" data-nav="direct"
+            ><i></i><span>05 · Studio</span></a
+          >
+        </nav>
+        <section id="welcome" class="chapter hero" data-scene="welcome">
+          <div class="world" aria-hidden="true">
+            <div
+              class="layer background"
+              style="--image: var(--a-pigeon-world)"
+            ></div>
+            <div class="hero-haze"></div>
+            <div class="layer hero-cast">
+              <img
+                class="cast dragon"
+                src="/assets/contact/dragon.webp?v=19"
+                alt=""
+              /><img
+                class="cast eagle"
+                src="/assets/contact/eagle.webp?v=19"
+                alt=""
+              /><img
+                class="cast owl"
+                src="/assets/contact/owl.webp?v=19"
+                alt=""
+              /><img
+                class="cast pigeon"
+                src="/assets/contact/pigeon.webp?v=19"
+                alt=""
+              />
+            </div>
+
+            <div class="layer mist"></div>
+            <div class="shade"></div>
+            <div
+              class="layer foreground hero-fg"
+              style="--image: var(--a-pigeon-fg)"
+            ></div>
+            <canvas class="particles"></canvas>
+          </div>
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="line"></span> CONTACT · MUMBAI · INDIA
+            </div>
+            <h1>Every story<br />needs a<br /><em>messenger.</em></h1>
+            <p>Choose a messenger to bring your story to Fire Light Films.</p>
+            <div class="actions">
+              <a class="button primary" href="#messengers"
+                >Meet the messengers <span>↓</span></a
+              ><a class="button quiet" href="#direct"
+                >Reach us directly <span>↗</span></a
+              >
+            </div>
+          </div>
+          <div class="hero-footer">
+            <a class="scroll-cue" href="#messengers"
+              ><span class="mouse"></span> SCROLL TO EXPLORE</a
+            >
+          </div>
+        </section>
+        <div id="messengers" class="chooser">
+          <div>
+            <span class="eyebrow">CHOOSE YOUR MESSENGER</span>
+            <p>What brings you here?</p>
+          </div>
+          <nav aria-label="Choose a contact option">
+            <a href="#pigeon"
+              ><img src="/assets/contact/pigeon.webp?v=19" alt="" /><span
+                ><b>Pigeon</b><small>Quick enquiries</small></span
+              ><i>↗</i></a
+            ><a href="#owl"
+              ><img src="/assets/contact/owl.webp?v=19" alt="" /><span
+                ><b>Owl</b><small>Creative ideas</small></span
+              ><i>↗</i></a
+            ><a href="#eagle"
+              ><img src="/assets/contact/eagle.webp?v=19" alt="" /><span
+                ><b>Eagle</b><small>Project coordination</small></span
+              ><i>↗</i></a
+            ><a href="#dragon"
+              ><img src="/assets/contact/dragon.webp?v=19" alt="" /><span
+                ><b>Dragon</b><small>New productions</small></span
+              ><i>↗</i></a
+            >
+          </nav>
+        </div>
+        <div id="chapters"></div>
+        <section id="direct" class="direct chapter" data-scene="direct">
+          <div class="direct-inner">
+            <span class="eyebrow"
+              ><span class="line"></span> EPILOGUE · THE CREATIVE HOME</span
+            >
+            <h2>Or reach us <em>directly.</em></h2>
+            <p class="lead">Sometimes a simple hello is all it takes.</p>
+            <div class="contact-grid">
+              <article>
+                <span class="tiny">01 / EMAIL</span>
+                <h3>Write to us.</h3>
+                <a data-email href="mailto:info@firelightfilms.com"
+                  >info@firelightfilms.com</a
+                ><a href="tel:+919867446301">+91 98674 46301</a
+                ><button class="text-link" id="copyEmail">
+                  Copy address ↗
+                </button>
+              </article>
+              <article>
+                <span class="tiny">02 / THE STUDIO</span>
+                <h3>Mumbai, India</h3>
+                <address>
+                  <a
+                    href="https://maps.google.com/?q=Sunshine+Building+303+Lokhandwala+Circle+Versova+Andheri+West+Mumbai+400053"
+                    >303, Sunshine Building, Lokhandwala Circle, SV Patel Nagar,
+                    Versova, Andheri West, Mumbai 400053</a
+                  >
+                </address>
+                <p>Mon–Sat, 10am–7pm IST<br />Visits by appointment.</p>
+                <button class="text-link" data-form="visit">
+                  Arrange a visit ↗
+                </button>
+              </article>
+              <article>
+                <span class="tiny">03 / NEW BUSINESS</span>
+                <h3>Let's make a film.</h3>
+                <p>From a first thought to a full production.</p>
+                <button class="text-link" data-form="dragon">
+                  Send a brief ↗
+                </button>
+              </article>
+            </div>
+            <nav class="departments" aria-label="Department contacts">
+              <a href="mailto:business@firelightfilms.in">New business ↗</a
+              ><a href="mailto:reps@firelightfilms.in"
+                >Directors &amp; talent ↗</a
+              ><a href="mailto:press@firelightfilms.in">Press ↗</a
+              ><a href="mailto:careers@firelightfilms.in"
+                >Careers &amp; crew ↗</a
+              >
+            </nav>
+            <div class="faq">
+              <h3>Before you send word.</h3>
+              <details>
+                <summary>
+                  Can I send an idea before I have a full brief?
+                </summary>
+                <p>Yes. Choose the Owl and tell us what you are imagining.</p>
+              </details>
+              <details>
+                <summary>How do I share production files?</summary>
+                <p>
+                  Choose the Eagle and include a share link with the relevant
+                  project details.
+                </p>
+              </details>
+              <details>
+                <summary>How do I start a new film or campaign?</summary>
+                <p>
+                  Choose the Dragon and share your objective, timeline and
+                  budget if you have them.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+        <dialog id="contactDialog" aria-labelledby="dialogTitle">
+          <div class="dialog-head">
+            <span class="eyebrow" id="dialogTag">CONTACT</span
+            ><button class="close" aria-label="Close contact form">×</button>
+          </div>
+          <img id="dialogArt" alt="" />
+          <h2 id="dialogTitle"></h2>
+          <p id="dialogIntro"></p>
+          <form id="contactForm">
+            <div id="formFields"></div>
+            <label class="check"
+              ><input type="checkbox" name="NDA" /> Request an NDA before
+              sharing confidential materials.</label
+            >
+            <p class="form-note">
+              Sent directly to our producers. You can also copy the message for
+              your records.
+            </p>
+            <div class="actions">
+              <button type="submit" class="button primary">
+                Send message ↗</button
+              ><button type="button" id="copyBrief" class="button outline">
+                Copy message
+              </button>
+            </div>
+            <p id="formStatus" role="status"></p>
+          </form>
+        </dialog>
+        <div id="toast" role="status"></div>
+        <div id="progress" aria-hidden="true"></div>
+        <noscript
+          ><p class="noscript">
+            Contact Fire Light Films:
+            <a href="mailto:info@firelightfilms.com">info@firelightfilms.com</a
+            >. Enable JavaScript for the animated journey.
+          </p></noscript
+        >
+      </div>
+      <footer class="route-footer">
+        <span>Fire Light Films — Crafting cinema from the first spark.</span>
+        <nav aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/work/">Work</a>
+          <a href="/services/">Services</a>
+          <a href="/team/">Team</a>
+          <a aria-current="page" href="/contact/">Contact</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>

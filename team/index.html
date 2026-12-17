@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Team — Fire Light Films</title>
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/main.css" />
+  <link rel="stylesheet" href="/assets/experience-shell.css">
+    <link rel="stylesheet" href="/assets/team/style.css">
+    <script defer src="/scripts/team/team.js"></script>
+    <script defer src="/scripts/team/app.js"></script>
+  </head>
+  <body class="experience-shell">
+    <!-- 3-zone fixed editorial navigation -->
+    <a class="skip-content" href="#top">Skip to content</a>
+    <!-- shared-header -->
+    <header class="site-header" id="site-header">
+      <a href="/" class="brand-lockup" aria-label="Fire Light Films Home">
+        <img
+          src="/assets/logo.webp"
+          alt="Fire Light Films logo"
+          class="brand-logo-img"
+          width="38"
+          height="38"
+        />
+        <span class="brand-wordmark">FIRE LIGHT</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Primary navigation">
+        <a class="chapter-link" href="/">HOME</a>
+        <a class="chapter-link" href="/about/">ABOUT</a>
+        <a class="chapter-link" href="/work/">WORK</a>
+        <a class="chapter-link" href="/services/">SERVICES</a>
+        <a class="chapter-link is-active" aria-current="page" href="/team/">TEAM</a>
+        <a class="chapter-link" href="/contact/">CONTACT</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cta-film-btn" id="open-studio-modal" href="/contact/">
+          Start a Film
+        </a>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="/">HOME</a>
+      <a href="/about/">ABOUT</a>
+      <a href="/work/">WORK</a>
+      <a href="/services/">SERVICES</a>
+      <a aria-current="page" href="/team/">TEAM</a>
+      <a href="/contact/">CONTACT</a>
+    </nav>
+    <!-- /shared-header -->
+
+    <div class="team-page"><a class="skip" href="#directory">Skip to team directory</a>
+<main tabindex="-1" id="top"><section class="intro"><div class="intro-content"><div class="eyebrow"><i></i> FIRELIGHT FILMS &nbsp; / &nbsp; THE PEOPLE</div><h1>Good stories<br>start with <em>a spark.</em></h1><p>Eight different minds. One shared fire. Take a seat and meet the people behind the frame.</p><a class="enter" href="#experience">Enter the circle <span>↘</span></a></div><div class="intro-bottom"><span>01 / THE GATHERING</span><span>DESIGNED TO BE EXPLORED</span><a href="#directory">SKIP TO PEOPLE ↗</a></div></section>
+<section id="experience" class="experience" aria-label="Interactive team circle"><div class="sticky" id="sticky"><div class="scene" id="scene"><div class="panorama" id="panorama"></div><div class="ambient"></div><div class="team-layer" id="team-layer"></div><div class="ground-glow"></div><div class="pit-layer" id="pit-layer" aria-hidden="true"></div><div class="fire" aria-hidden="true"><svg viewBox="0 0 180 170"><defs><linearGradient id="flame-color" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe5a1"/><stop offset=".43" stop-color="#ff9d43"/><stop offset="1" stop-color="#c74e20" stop-opacity=".15"/></linearGradient></defs><path class="flame f1" d="M90 160C31 152 17 107 55 67C50 100 81 90 84 10C128 60 149 108 120 149Q105 163 90 160Z" fill="url(#flame-color)"/><path class="flame f2" d="M90 159C55 150 56 119 79 93Q75 125 105 56C132 117 119 151 90 159Z" fill="#ffce7e"/><path class="flame f3" d="M90 156Q72 142 93 111Q111 145 90 156Z" fill="#fff0bc"/></svg></div><div id="embers" aria-hidden="true"></div><div class="vignette"></div><div class="scene-top"><button id="motion" class="motion" aria-pressed="false" title="Toggle motion">Motion <span>ON</span></button><span><i></i> THE STORYTELLERS’ CIRCLE</span><a href="#directory">EXIT CIRCLE ↗</a></div><div class="compass"><div id="dial" class="dial"><span></span></div><strong id="angle">000°</strong><small>VIRTUAL VIEW</small></div><div class="member-copy"><div id="counter" class="eyebrow"><i></i> 01 / 08</div><p class="chapter">MEET THE PEOPLE</p><h2 id="member-name">Priya Kumar</h2><p id="member-role">Author &amp; Storyteller</p><p id="member-line" class="line">Stories that move people.</p><button class="profile-btn" id="profile-btn">Meet <span id="first-name">Priya</span> <span>↗</span></button></div><div class="scene-caption">2D PANORAMIC EXPERIENCE <span> / </span> SCROLL OR SWIPE TO EXPLORE</div></div><div class="controlbar"><div class="control-title"><span>THE CIRCLE</span><small>08 PEOPLE / 360°</small></div><button id="prev" class="arrow" aria-label="Previous member">←</button><div class="people-nav" id="people-nav" aria-label="Select a team member"></div><button id="next" class="arrow" aria-label="Next member">→</button><a class="all-link" href="#directory">All people ↗</a></div><div class="progress"><span id="progress"></span></div></div></section>
+<section id="directory" class="directory"><div class="directory-head"><div><div class="eyebrow"><i></i> 02 / THE PEOPLE</div><h2>Behind<br> <em>every frame.</em></h2></div><p>Different perspectives make better stories. Explore all eight people, in your own time.</p></div><div id="grid" class="grid"></div></section></main>
+<dialog id="profile" aria-labelledby="profile-name"><button id="close-profile" class="close" aria-label="Close profile">×</button><img id="profile-image" src="/assets/team/portraits/priya.webp" alt="Priya Kumar"><div class="dialog-copy"><div class="eyebrow"><i></i> <span id="profile-number"></span></div><h2 id="profile-name"></h2><p id="profile-role" class="role"></p><p id="profile-line"></p><button id="profile-return" class="profile-btn">Return to the circle ↗</button></div></dialog><div id="announce" class="sr-only" aria-live="polite"></div><noscript><p>Please enable JavaScript to explore the interactive circle.</p></noscript></div>
+    <script src="/assets/experience-menu.js" defer></script>
+  </body>
+</html>
